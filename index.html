@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wiam Homir</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #0f0f18;
+    --bg3: #15151f;
+    --border: rgba(120,180,255,0.11);
+    --accent: #4fc3f7;
+    --accent2: #7c83fd;
+    --accent3: #4ade80;
+    --amber: #fbbf24;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.025) 2px, rgba(0,0,0,0.025) 4px);
+    pointer-events: none; z-index: 9999;
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 2rem; height: 54px;
+    background: rgba(10,10,15,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: 0.05em; }
+  .nav-logo span { color: var(--muted); }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a { font-family: var(--mono); font-size: 11px; color: var(--muted); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; align-items: center; padding: 80px 2rem 2rem; max-width: 920px; margin: 0 auto; }
+  .hero-tag { font-family: var(--mono); font-size: 12px; color: var(--accent3); letter-spacing: 0.1em; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 8px; animation: fadeUp 0.5s ease both; }
+  .hero-tag::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--accent3); }
+  h1 { font-family: var(--mono); font-size: clamp(2.2rem, 5.5vw, 4.2rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1rem; animation: fadeUp 0.5s 0.1s ease both; }
+  h1 .dim { color: var(--muted); }
+  .hero-sub { font-size: 15px; color: var(--muted); max-width: 560px; margin-bottom: 2.5rem; line-height: 1.85; animation: fadeUp 0.5s 0.2s ease both; }
+  .hero-sub strong { color: var(--accent2); font-weight: 400; }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.5s 0.3s ease both; }
+  .btn { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 20px; text-decoration: none; border-radius: 3px; transition: all 0.2s; cursor: pointer; }
+  .btn-primary { background: var(--accent); color: #0a0a0f; font-weight: 600; }
+  .btn-primary:hover { background: #81d4fa; transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--accent2); color: var(--accent2); }
+
+  /* SECTIONS */
+  section { max-width: 920px; margin: 0 auto; padding: 5rem 2rem; border-top: 1px solid var(--border); }
+  .section-label { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 2.5rem; display: flex; align-items: center; gap: 12px; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); max-width: 180px; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 3rem; align-items: start; }
+  .about-text p { color: var(--muted); margin-bottom: 1rem; line-height: 1.85; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+  .stat { background: var(--bg2); padding: 1.1rem; }
+  .stat-val { font-family: var(--mono); font-size: 1.4rem; font-weight: 600; color: var(--accent); display: block; line-height: 1; margin-bottom: 4px; }
+  .stat-label { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+
+  /* EXPERIENCE */
+  .exp-item { display: grid; grid-template-columns: 130px 1fr; gap: 1.5rem; padding: 1.5rem 0; border-bottom: 1px solid var(--border); }
+  .exp-item:first-child { border-top: 1px solid var(--border); }
+  .exp-date { font-family: var(--mono); font-size: 11px; color: var(--muted); padding-top: 3px; line-height: 1.6; }
+  .exp-role { font-weight: 500; color: var(--text); font-size: 15px; margin-bottom: 2px; }
+  .exp-company { font-family: var(--mono); font-size: 12px; color: var(--accent2); margin-bottom: 8px; }
+  .exp-bullets { list-style: none; padding: 0; }
+  .exp-bullets li { font-size: 13px; color: var(--muted); line-height: 1.75; padding: 2px 0 2px 14px; position: relative; }
+  .exp-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--border); font-size: 11px; }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+  .project-card { background: var(--bg2); padding: 1.5rem; transition: background 0.2s; }
+  .project-card:hover { background: var(--bg3); }
+  .project-card.featured { border-left: 2px solid var(--accent3); }
+  .project-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent3); margin-bottom: 8px; }
+  .project-tag.amber { color: var(--amber); }
+  .project-tag.blue { color: var(--accent); }
+  .project-tag.purple { color: var(--accent2); }
+  .project-name { font-weight: 500; font-size: 15px; color: var(--text); margin-bottom: 8px; }
+  .project-desc { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 12px; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tech-badge { font-family: var(--mono); font-size: 10px; padding: 2px 7px; background: rgba(120,180,255,0.06); border: 1px solid var(--border); border-radius: 2px; color: var(--muted); }
+
+  /* SKILLS */
+  .skills-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .skills-group-label { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+  .skill-item { display: flex; align-items: center; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid rgba(120,180,255,0.05); font-size: 13px; color: var(--muted); }
+  .skill-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent3); flex-shrink: 0; }
+  .skill-dot.mid { background: var(--accent2); }
+  .skill-dot.low { background: var(--muted); opacity: 0.4; }
+
+  /* AWARDS */
+  .awards-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+  .award-item { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem 1.25rem; background: var(--bg2); transition: background 0.15s; }
+  .award-item:hover { background: var(--bg3); }
+  .award-icon { font-family: var(--mono); font-size: 14px; color: var(--amber); flex-shrink: 0; padding-top: 1px; }
+  .award-name { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+  .award-detail { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+  /* CONTACT */
+  .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .contact-text { color: var(--muted); line-height: 1.85; }
+  .contact-text strong { color: var(--text); font-weight: 500; }
+  .contact-links { display: flex; flex-direction: column; gap: 8px; }
+  .contact-link { display: flex; align-items: center; gap: 12px; padding: 11px 16px; background: var(--bg2); border: 1px solid var(--border); border-radius: 3px; text-decoration: none; transition: all 0.2s; }
+  .contact-link:hover { border-color: var(--accent); background: var(--bg3); }
+  .contact-link-label { font-family: var(--mono); font-size: 12px; color: var(--muted); flex: 1; }
+  .contact-link:hover .contact-link-label { color: var(--accent); }
+  .contact-link-arrow { font-family: var(--mono); font-size: 13px; color: rgba(120,180,255,0.2); transition: color 0.2s; }
+  .contact-link:hover .contact-link-arrow { color: var(--accent); }
+
+  footer { max-width: 920px; margin: 0 auto; padding: 2rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  footer p { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+  .blink { display: inline-block; width: 2px; height: 0.85em; background: var(--accent); margin-left: 4px; vertical-align: middle; animation: blink 1s step-end infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+
+  @media(max-width:640px){
+    .about-grid,.contact-inner,.skills-cols{grid-template-columns:1fr}
+    .projects-grid{grid-template-columns:1fr}
+    .exp-item{grid-template-columns:1fr;gap:0.4rem}
+    .nav-links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><span>~/</span>wiam-homir</div>
+  <div class="nav-links">
+    <a href="#about">about</a>
+    <a href="#experience">exp</a>
+    <a href="#projects">projects</a>
+    <a href="#skills">skills</a>
+    <a href="#awards">awards</a>
+    <a href="#contact">contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-tag">M.S. Chemical Engineering · Columbia University · May 2026</div>
+    <h1>
+      Wiam Homir<span class="blink"></span><br>
+      <span class="dim">Engineer.</span><br>
+      <span class="dim">Researcher.</span>
+    </h1>
+    <p class="hero-sub">
+      Chemical engineer bridging <strong>process optimization</strong>, <strong>data science</strong>, and <strong>climate tech</strong> — from semiconductor fab floors and hydrate-based water purification to AI-driven molecular design and NYC energy grid solutions.
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn btn-primary">View projects</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01 // about</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm an M.S. Chemical Engineering candidate at <strong>Columbia University</strong> (May 2026) specializing in Data Science, currently doing graduate research with <strong>Prof. Venkatasubramanian</strong> on AI/ML-driven predictive models for multiscale chemical processes.</p>
+      <p>Before grad school I was a <strong>Process Engineer at GlobalFoundries</strong> (BEOL Etch, 7–28 nm node), where I designed 20+ DOEs, reduced process variability by 30%, and received the 2024 Epsilon Global Recognition Award for cost savings execution.</p>
+      <p>My research spans <strong>clathrate hydrate water purification</strong>, biodegradable biomaterials, CO₂ methanation catalysis, and RNA biochemistry. I'm actively involved in climate tech through Columbia's CEV Investment Practicum, Climate Founders, and Energy Association — including building <strong>Gridaffe</strong>, a demand-flexibility platform for NYC's grid, at the 2026 Cross-Columbia GridTech Hackathon.</p>
+      <p>Fluent in English, French, and Arabic. I play saxophone, guitar, and sing.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat"><span class="stat-val">5+</span><span class="stat-label">years research</span></div>
+      <div class="stat"><span class="stat-val">3.84</span><span class="stat-label">undergrad GPA</span></div>
+      <div class="stat"><span class="stat-val">3</span><span class="stat-label">languages fluent</span></div>
+      <div class="stat"><span class="stat-val">NYC</span><span class="stat-label">based</span></div>
+      <div class="stat"><span class="stat-val">20+</span><span class="stat-label">DOEs executed</span></div>
+      <div class="stat"><span class="stat-val">30%</span><span class="stat-label">variability ↓ GF</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">02 // experience</div>
+
+  <div class="exp-item">
+    <div class="exp-date">Jan 2026 – Present</div>
+    <div>
+      <div class="exp-role">Graduate Researcher</div>
+      <div class="exp-company">Columbia Engineering — Venkatasubramanian Lab · New York, NY</div>
+      <ul class="exp-bullets">
+        <li>Developing AI/ML-driven predictive models for complex multiscale chemical processes</li>
+        <li>Building cyberinfrastructure for molecular design and discovery across materials, environmental, and energy systems</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-date">Jun 2024 – Jun 2025</div>
+    <div>
+      <div class="exp-role">Process Engineer — BEOL Etch Module</div>
+      <div class="exp-company">GlobalFoundries · Malta, NY</div>
+      <ul class="exp-bullets">
+        <li>Designed and executed 20+ DOEs on nanoscale plasma etch processes; reduced variability 30%, improved throughput</li>
+        <li>Applied Six Sigma and SPC to diagnose recurring process failures; translated multivariate data into manufacturing improvements</li>
+        <li>Led cross-functional R&D collaboration to pilot next-gen etch technologies, cutting deployment timelines by 15%</li>
+        <li>Received 2024 Epsilon Global Recognition Award for cost savings via TEL Vigus MTBC kit extension (7–28 nm node)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-date">Feb – Jun 2024</div>
+    <div>
+      <div class="exp-role">Research Assistant — RNA Biochemistry</div>
+      <div class="exp-company">Hunter College, Dept. of Chemistry (PI: Dr. Nancy Greenbaum) · New York, NY</div>
+      <ul class="exp-bullets">
+        <li>Investigated RNA splicing mechanisms and ribozyme catalytic activity through biochemical assays</li>
+        <li>Integrated experimental results with computational modeling to map reaction pathways and kinetic parameters</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-date">Nov 2020 – May 2023</div>
+    <div>
+      <div class="exp-role">Research Intern — Catalysis, Hydrates & Water Purification</div>
+      <div class="exp-company">AERTC / Stony Brook University + Brookhaven National Lab (PI: Dr. Devinder Mahajan)</div>
+      <ul class="exp-bullets">
+        <li>Synthesized alumina-supported nanocatalysts for CO₂ methanation; improved reactor efficiency by 25%</li>
+        <li>Engineered a clathrate hydrate-based purification system for produced water and industrial wastewater; contributed to cross-disciplinary publications</li>
+        <li>Won 1st place at AIChE and AEC undergraduate poster competitions for catalysis and energy research</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-date">Nov 2019 – May 2023</div>
+    <div>
+      <div class="exp-role">Student Researcher — Biomaterials & Tissue Engineering</div>
+      <div class="exp-company">Stony Brook Medicine (PI: Dr. Miriam Rafailovich)</div>
+      <ul class="exp-bullets">
+        <li>Led development of biodegradable hydrogels for intracranial aneurysm treatment; characterized polymer systems, engineered crosslinking with DMA, and evaluated endothelial cell proliferation</li>
+        <li>Co-authored peer-reviewed publication (2023) on polymer biocompatibility</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">03 // projects</div>
+  <div class="projects-grid">
+
+    <div class="project-card featured">
+      <div class="project-tag">Energy · Hackathon · 2026</div>
+      <div class="project-name">Gridaffe</div>
+      <div class="project-desc">Demand-flexibility platform for NYC's energy grid, built at the Cross-Columbia GridTech Hackathon (April 2–3, 2026). Pitched to judges from NYSERDA, NYPA, and National Grid. Addressed NYC's grid intermittency and demand-swell challenges through aggregated flexible load management.</div>
+      <div class="project-tech">
+        <span class="tech-badge">Demand response</span>
+        <span class="tech-badge">NYC grid</span>
+        <span class="tech-badge">NYSERDA</span>
+        <span class="tech-badge">Load aggregation</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tag amber">Water · Research · BNL</div>
+      <div class="project-name">Clathrate Hydrate Water Purification</div>
+      <div class="project-desc">Designed a hydrate-based separation system targeting dissolved contaminant removal from produced water and industrial wastewater. Developed nucleation, growth, and dissociation parameters to maximize contaminant exclusion. Contributed to peer-reviewed publications in collaboration with Brookhaven National Laboratory.</div>
+      <div class="project-tech">
+        <span class="tech-badge">Clathrate hydrates</span>
+        <span class="tech-badge">Separation</span>
+        <span class="tech-badge">Produced water</span>
+        <span class="tech-badge">BNL</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tag blue">Biomaterials · Publication · 2023</div>
+      <div class="project-name">Biodegradable Hydrogels for Aneurysm Treatment</div>
+      <div class="project-desc">Led end-to-end development of biodegradable hydrogels for intracranial aneurysm treatment at Stony Brook Medicine. Engineered crosslinking with DMA, introduced controlled porosity, and evaluated endothelial cell biocompatibility. Co-authored peer-reviewed publication (2023).</div>
+      <div class="project-tech">
+        <span class="tech-badge">Polymer synthesis</span>
+        <span class="tech-badge">Hydrogels</span>
+        <span class="tech-badge">Cell culture</span>
+        <span class="tech-badge">SEM / AFM</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tag purple">Climate VC · Diligence</div>
+      <div class="project-name">AI in Climate Tech — CEV Portfolio Analysis</div>
+      <div class="project-desc">VC-grade technical due diligence on early-stage climate companies across the CEV Investment Practicum at Columbia. Portfolio includes Exterra, Travertine, Ayrton Energy, Carbon Upcycling, StratumAI, Terra AI, and Novamera. Deliverables: investment memos, diligence scorecards, and P&ID-style process flowsheets.</div>
+      <div class="project-tech">
+        <span class="tech-badge">VC diligence</span>
+        <span class="tech-badge">Climate tech</span>
+        <span class="tech-badge">Carbon capture</span>
+        <span class="tech-badge">P&ID</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tag amber">Catalysis · AIChE 1st Place</div>
+      <div class="project-name">CO₂ Methanation Nanocatalyst Development</div>
+      <div class="project-desc">Synthesized and characterized alumina-supported nanocatalysts for CO₂ methanation at AERTC / Stony Brook. Improved reactor efficiency by 25% through systematic materials optimization. Characterized via SEM, AFM, BET, and XRD. Won 1st place at AIChE regional and AEC undergraduate poster competitions.</div>
+      <div class="project-tech">
+        <span class="tech-badge">Nanocatalyst synthesis</span>
+        <span class="tech-badge">CO₂ methanation</span>
+        <span class="tech-badge">SEM / BET / XRD</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tag blue">AI/ML · Ongoing</div>
+      <div class="project-name">Multiscale Process Prediction — Columbia</div>
+      <div class="project-desc">Developing AI/ML-driven predictive models for complex multiscale chemical processes in the Venkatasubramanian Lab. Building cyberinfrastructure for molecular design and discovery workflows with applications across materials, environmental, and energy systems.</div>
+      <div class="project-tech">
+        <span class="tech-badge">AI/ML</span>
+        <span class="tech-badge">Molecular design</span>
+        <span class="tech-badge">Python</span>
+        <span class="tech-badge">Process modeling</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">04 // skills</div>
+  <div class="skills-cols">
+    <div>
+      <div class="skills-group-label">Process Engineering</div>
+      <div class="skill-item">DOE / SPC / Six Sigma <span class="skill-dot"></span></div>
+      <div class="skill-item">FMEA / Root cause analysis <span class="skill-dot"></span></div>
+      <div class="skill-item">Plasma etch (BEOL) <span class="skill-dot"></span></div>
+      <div class="skill-item">Mass & energy balances <span class="skill-dot"></span></div>
+      <div class="skill-item">SCADA / DCS / PLC <span class="skill-dot mid"></span></div>
+      <div class="skill-item">Aspen Plus <span class="skill-dot mid"></span></div>
+    </div>
+    <div>
+      <div class="skills-group-label">Data & Computation</div>
+      <div class="skill-item">Python <span class="skill-dot"></span></div>
+      <div class="skill-item">MATLAB <span class="skill-dot"></span></div>
+      <div class="skill-item">JMP <span class="skill-dot"></span></div>
+      <div class="skill-item">AI/ML modeling <span class="skill-dot"></span></div>
+      <div class="skill-item">Statistical modeling <span class="skill-dot"></span></div>
+      <div class="skill-item">Data visualization <span class="skill-dot mid"></span></div>
+    </div>
+    <div>
+      <div class="skills-group-label">Lab & Research</div>
+      <div class="skill-item">SEM / AFM / BET / XRD <span class="skill-dot"></span></div>
+      <div class="skill-item">Polymer synthesis <span class="skill-dot"></span></div>
+      <div class="skill-item">Nanocatalyst synthesis <span class="skill-dot"></span></div>
+      <div class="skill-item">Cell culture / bioassays <span class="skill-dot mid"></span></div>
+      <div class="skill-item">Hydrate chemistry <span class="skill-dot"></span></div>
+      <div class="skill-item">Reactor design <span class="skill-dot mid"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="section-label">05 // awards & certs</div>
+  <div class="awards-list">
+    <div class="award-item">
+      <div class="award-icon">★</div>
+      <div>
+        <div class="award-name">2024 Epsilon Global Recognition Award — Cost Savings Execution</div>
+        <div class="award-detail">GlobalFoundries · TEL Vigus ETX85x MTBC Kit Extension · Oct 2024</div>
+      </div>
+    </div>
+    <div class="award-item">
+      <div class="award-icon">★</div>
+      <div>
+        <div class="award-name">1st Place — AEC Undergraduate Poster Competition</div>
+        <div class="award-detail">Advanced Energy Conference · Catalysis Research · 2022</div>
+      </div>
+    </div>
+    <div class="award-item">
+      <div class="award-icon">★</div>
+      <div>
+        <div class="award-name">1st Place — AIChE Regional Undergraduate Poster Competition</div>
+        <div class="award-detail">American Institute of Chemical Engineers · 2023</div>
+      </div>
+    </div>
+    <div class="award-item">
+      <div class="award-icon">★</div>
+      <div>
+        <div class="award-name">Best Presentation Award — AIChE Regional Conference</div>
+        <div class="award-detail">2023</div>
+      </div>
+    </div>
+    <div class="award-item">
+      <div class="award-icon">★</div>
+      <div>
+        <div class="award-name">Excellence in Service Award — CEAS</div>
+        <div class="award-detail">College of Engineering and Applied Sciences · Stony Brook University</div>
+      </div>
+    </div>
+    <div class="award-item">
+      <div class="award-icon">◆</div>
+      <div>
+        <div class="award-name">Factory Systems Bootcamp Certificate</div>
+        <div class="award-detail">GlobalFoundries · July 2024</div>
+      </div>
+    </div>
+    <div class="award-item">
+      <div class="award-icon">◆</div>
+      <div>
+        <div class="award-name">SAChE Safety Certificate</div>
+        <div class="award-detail">Safety and Chemical Engineering Education</div>
+      </div>
+    </div>
+    <div class="award-item">
+      <div class="award-icon">◆</div>
+      <div>
+        <div class="award-name">DELF B2 — French Language Certification</div>
+        <div class="award-detail">Diplôme d'Études en Langue Française</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">06 // contact</div>
+  <div class="contact-inner">
+    <div class="contact-text">
+      <p>Open to <strong>full-time roles and internships</strong> in process engineering, semiconductor / advanced packaging, climate tech, and data science — as well as research positions.</p>
+      <br>
+      <p>Based in <strong>New York City</strong>. Open to relocation for the right opportunity.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:wh2630@columbia.edu" class="contact-link">
+        <span class="contact-link-label">wh2630@columbia.edu</span>
+        <span class="contact-link-arrow">→</span>
+      </a>
+      <a href="https://linkedin.com/in/wiamhomir" class="contact-link">
+        <span class="contact-link-label">linkedin.com/in/wiamhomir</span>
+        <span class="contact-link-arrow">→</span>
+      </a>
+      <a href="#" class="contact-link">
+        <span class="contact-link-label">Download résumé (PDF)</span>
+        <span class="contact-link-arrow">↓</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Wiam Homir</p>
+  <p style="color: var(--muted);">Columbia Engineering · New York City</p>
+</footer>
+
+</body>
+</html>
